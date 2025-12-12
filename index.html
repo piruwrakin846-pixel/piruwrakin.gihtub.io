@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComunicaTube | Proyecto San José</title>
+    <!-- Fuentes Premium: Montserrat (Títulos) y Lato (Texto) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #003366; /* Azul San José Profundo */
+            --primary-light: #00509e;
+            --accent: #FFD700; /* Dorado Institucional */
+            --dark: #1a1a1a;
+            --light: #f9f9f9;
+            --white: #ffffff;
+            --gradient: linear-googleapis(135deg, #003366 0%, #001a33 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER FLOTANTE CON EFECTO VIDRIO --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: #cc0000; } /* El 'Tube' en rojo youtube */
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 3px;
+            background: var(--accent); bottom: 0; left: 0; transition: 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION DE ALTO IMPACTO --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 30, 60, 0.9)), url('https://source.unsplash.com/1920x1080/?school,architecture');
+            background-attachment: fixed; /* Efecto Parallax */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); /* Corte diagonal moderno al final */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-hero {
+            padding: 18px 50px;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-hero:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6); }
+
+        /* --- SECCIONES COMUNES --- */
+        section { padding: 100px 10%; position: relative; }
+        
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header span {
+            color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        /* --- SECCIÓN 1: COLEGIO (Diseño Asimétrico) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .img-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .img-wrapper img { width: 100%; display: block; transition: 0.5s; }
+        .img-wrapper:hover img { transform: scale(1.1); }
+        
+        /* Cuadro flotante de ubicación */
+        .location-badge {
+            position: absolute;
+            bottom: 30px;
+            right: -20px;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .text-block h3 { font-size: 2rem; margin-bottom: 20px; color: var(--primary-light); }
+        .text-block p { line-height: 1.8; margin-bottom: 20px; color: #555; font-size: 1.1rem; }
+
+        /* --- SECCIÓN 2: CORAZONES GENEROSOS (Tarjetas) --- */
+        #corazones { background-color: #f0f4f8; }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border-bottom: 4px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            width: 80px; height: 80px;
+            background: rgba(0, 51, 102, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin: 0 auto 25px;
+            transition: 0.4s;
+        }
+        .info-card:hover .icon-box { background: var(--primary); color: var(--white); }
+
+        /* --- SECCIÓN 3: TEXTO ACADÉMICO (Flip Cards 3D) --- */
+        .flip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%; height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Rebote suave */
+            transform-style: preserve-3d;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-radius: 20px;
+        }
+
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+
+        .flip-front {
+            background: var(--white);
+            border: 1px solid #eee;
+        }
+        .flip-front i { font-size: 5rem; background: linear-gradient(to right, var(--primary), #00509e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+        .flip-front h3 { font-size: 1.5rem; font-weight: 800; color: var(--dark); }
+        .click-hint { font-size: 0.8rem; color: #999; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .flip-back {
+            background: linear-gradient(135deg, var(--primary) 0%, #001a33 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .flip-back h3 { color: var(--accent); margin-bottom: 15px; font-size: 1.4rem; }
+        .flip-back p { font-size: 1rem; line-height: 1.6; }
+
+        /* --- CHATBOT IA ESTILO WIDGET --- */
+        .chat-toggler {
+            position: fixed;
+            bottom: 40px; right: 40px;
+            width: 70px; height: 70px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: 0.3s;
+            border: 4px solid white;
+        }
+        .chat-toggler:hover { transform: scale(1.1) rotate(10deg); }
+        .chat-toggler img { width: 45px; height: 45px; object-fit: contain; }
+
+        .chat-popup {
+            position: fixed;
+            bottom: 120px; right: 40px;
+            width: 380px; height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            padding: 20px;
+            color: white;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .chat-header h4 { font-size: 1.1rem; }
+        .chat-header span { font-size: 0.8rem; opacity: 0.8; }
+        
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .msg { max-width: 80%; padding: 12px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5; }
+        .bot { background: white; border: 1px solid #e0e0e0; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 2px; box-shadow: 0 5px 15px rgba(0,51,102,0.2); }
+
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: white;
+            display: flex; gap: 10px;
+        }
+        .chat-input input {
+            flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 30px; outline: none; transition: 0.3s;
+        }
+        .chat-input input:focus { border-color: var(--primary); }
+        .chat-input button {
+            width: 45px; height: 45px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; transition: 0.3s;
+        }
+        .chat-input button:hover { background: var(--accent); color: var(--primary); }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .location-badge { position: static; margin-top: 20px; display: inline-flex; }
+            .hero h1 { font-size: 3rem; }
+            nav { display: none; } /* En móvil oculta menú simple */
+            .chat-popup { width: 90%; right: 5%; bottom: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fab fa-youtube" style="color: red;"></i> COMUNICA<span>TUBE</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#school">Colegio</a></li>
+                <li><a href="#charity">Solidaridad</a></li>
+                <li><a href="#academic">Académico</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenidos a<br> Nuestra pagina web</h1>
+            <p>Innovación Educativa desde Cerro Alegre, Cañete. Un proyecto del grupo ComunicaTube.</p>
+            <a href="#school" class="btn-hero">Descubrir Más</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 1: COLEGIO -->
+    <section id="school">
+        <div class="section-header">
+            <span>Nuestra Identidad</span>
+            <h2>Colegio Mixto San José</h2>
+        </div>
+        <div class="grid-container">
+            <div class="img-wrapper">
+                <!-- FOTO COLEGIO AQUÍ -->
+                <img src="fachada.jpg" alt="Colegio San José">
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div>
+                        <strong>Ubicación Oficial</strong><br>
+                        Cerro Alegre, Cañete
+                    </div>
+                </div>
+            </div>
+            <div class="text-block">
+                <h3>Formando Líderes con Valores</h3>
+                <p>Bienvenido a nuestra institución. El Colegio Mixto San José no es solo un edificio, es una comunidad vibrante ubicada en el corazón de <b>Cerro Alegre</b>. </p>
+                <p>Nuestro compromiso va más allá de lo académico; buscamos la excelencia humana. Si buscas en internet "Colegio San José Cerro Alegre", encontrarás nuestra historia de tradición y fe.</p>
+                <p><b>Sobre ComunicaTube:</b> Somos un grupo estudiantil dedicado a mostrar lo mejor de nuestra escuela al mundo digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: CORAZONES GENEROSOS -->
+    <section id="charity">
+        <div class="section-header">
+            <span>Labor Social</span>
+            <h2>Corazones Generosos</h2>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-hand-holding-heart"></i></div>
+                <h4>¿Qué es?</h4>
+                <p>Es la campaña solidaria más importante del año escolar. Unimos fuerzas para recolectar ayuda humanitaria para los vecinos de Cañete.</p>
+            </div>
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-boxes"></i></div>
+                <h4>La Logística</h4>
+                <p>Organizamos centros de acopio en las aulas. Clasificamos víveres, ropa y juguetes con dedicación y orden.</p>
+            </div>
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-smile-beam"></i></div>
+                <h4>El Impacto</h4>
+                <p>Llevamos alegría y esperanza. No es solo dar cosas materiales, es compartir tiempo y solidaridad con quien lo necesita.</p>
+            </div>
+        </div>
+        <!-- Imagen ancha decorativa -->
+        <div style="margin-top: 50px; border-radius: 20px; overflow: hidden; height: 300px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <img src="voluntarios.jpg" alt="Voluntariado">
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: TEXTO ACADÉMICO -->
+    <section id="academic">
+        <div class="section-header">
+            <span>Investigación</span>
+            <h2>Redes Sociales y Autoestima</h2>
+        </div>
+        
+        <div class="flip-grid">
+            <!-- Carta 1 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <i class="fas fa-thumbs-up"></i>
+                        <h3>Likes vs Valor</h3>
+                        <p class="click-hint"><i class="fas fa-sync"></i> Girar tarjeta</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>La validación externa</h3>
+                        <p>Basar nuestra autoestima en la cantidad de likes crea una dependencia emocional peligrosa. Tu valor como persona es inherente, no digital.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 2 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <i class="fas fa-magic"></i>
+                        <h3>Filtros de Realidad</h3>
+                        <p class="click-hint"><i class="fas fa-sync"></i> Girar tarjeta</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>Expectativas Irreales</h3>
+                        <p>Los filtros y la edición crean estándares de belleza inalcanzables. Comparar tu realidad con la ficción de otros daña la autoimagen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 3 -->
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Salud Digital</h3>
+                        <p class="click-hint"><i class="fas fa-sync"></i> Girar tarjeta</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>Toma el control</h3>
+                        <p>Recomendamos desconexión programada y ser conscientes de que las redes son una herramienta, no un reflejo total de la realidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WIDGET CHATBOT -->
+    <div class="chat-toggler" onclick="toggleChat()">
+        <!-- PON TU INSIGNIA AQUÍ -->
+        <img src="logo.png" alt="Insignia Colegio">
+    </div>
+
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-header">
+            <div style="width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-robot" style="color: var(--primary);"></i>
+            </div>
+            <div>
+                <h4>Asistente San José</h4>
+                <span>En línea ahora</span>
+            </div>
+            <i class="fas fa-times" onclick="toggleChat()" style="margin-left: auto; cursor: pointer;"></i>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg bot">
+                ¡Hola! Soy el asistente virtual del grupo. Pregúntame sobre el Colegio en Cerro Alegre, nuestra campaña solidaria o el tema de redes sociales.
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Escribe tu duda..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ComunicaTube - Proyecto Educativo del Colegio Mixto San José</p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 10px;">Cerro Alegre, Cañete, Perú</p>
+    </footer>
+
+    <script>
+        // CHATBOT LOGIC
+        function toggleChat() {
+            const popup = document.getElementById('chatPopup');
+            popup.style.display = popup.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const body = document.getElementById('chatBody');
+            const text = input.value.trim();
+            if(!text) return;
+
+            // Usuario
+            body.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = '';
+            body.scrollTop = body.scrollHeight;
+
+            // Simular respuesta
+            setTimeout(() => {
+                const response = getBotResponse(text.toLowerCase());
+                body.innerHTML += `<div class="msg bot">${response}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 800);
+        }
+
+        function getBotResponse(input) {
+            if(input.includes('hola') || input.includes('buenas')) return "¡Hola! Bienvenido a la web de ComunicaTube. ¿En qué te ayudo?";
+            
+            if(input.includes('donde') || input.includes('ubicacion') || input.includes('queda')) 
+                return "Estamos ubicados en **Cerro Alegre**, distrito de San Vicente de Cañete, Perú. ¡Un lugar hermoso!";
+            
+            if(input.includes('colegio') || input.includes('san jose')) 
+                return "El Colegio Mixto San José es nuestra alma mater. Nos enfocamos en valores, fe y excelencia académica.";
+            
+            if(input.includes('corazones') || input.includes('generosos') || input.includes('campaña')) 
+                return "Corazones Generosos es nuestra iniciativa social. Recolectamos víveres para ayudar a las familias vulnerables de Cañete.";
+            
+            if(input.includes('redes') || input.includes('autoestima') || input.includes('texto')) 
+                return "En la sección académica explicamos cómo los 'likes' y filtros pueden afectar tu salud mental. ¡Gira las tarjetas para leer más!";
+
+            if(input.includes('comunicatube')) 
+                return "ComunicaTube es el nombre de nuestro canal y grupo estudiantil. Buscamos difundir cultura y solidaridad.";
+
+            return "Interesante pregunta. Intenta consultarme sobre 'el colegio', 'corazones generosos' o 'redes sociales'.";
+        }
+
+        // ANIMACIÓN AL HACER SCROLL
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.info-card, .flip-card, .text-block');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].style.opacity = '1';
+                    reveals[i].style.transform = 'translateY(0)';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
